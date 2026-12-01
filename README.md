@@ -1,11 +1,12 @@
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+                             
                              Computer Code Corresponding to:
 
-     Fast Bayesian Analysis of Mixture of Gaussian Structural Equation Models       
+      Fast Bayesian Analysis of Mixture of Gaussian Structural Equation Models       
 
-                             by Khue-Dung Dang, Luca Maestrini and Francis K. C. Hui
+                by Khue-Dung Dang, Luca Maestrini and Francis K. C. Hui
 
-                               Last changed: 1 DEC 2026.
+                                Last changed: 1 DEC 2026.
 
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
