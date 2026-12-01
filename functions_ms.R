@@ -107,7 +107,7 @@ MFVBforMixtureOutcomes <- function(y,N,M,H,X,p,
       tauMat <- matrix(NA,N,H[j])
       for(h in 1:H[j])
       {
-        #' FKCH: Now vectorized over indAvail...I think this still works?! 
+         
         tauMat[indAvail[[j]],h] <- (mu.q.log.w[j,h] - 0.5*mu.q.log.psisq[j,h] - 0.5*log(2*pi)
                                     - 0.5*mu.q.recip.psisq[j,h]*(ysq[indAvail[[j]],j] + mu.q.musq[j,h] 
                                                                  + mu.q.lambdasq[j]*mu.q.etasq[indAvail[[j]]] - 2*y[indAvail[[j]],j]*mu.q.mu[j,h]
@@ -121,7 +121,7 @@ MFVBforMixtureOutcomes <- function(y,N,M,H,X,p,
       tauMat <- tauMat - rowmax
       sumExpTau <- rowSums(exp(tauMat))
       for(h in 1:H[j]){ 
-        #' FKCH: Now vectorized over indAvail...I think this still works?!
+       
         mu.q.a[indAvail[[j]], j, h] <- exp(tauMat[indAvail[[j]], h]) / sumExpTau[indAvail[[j]]]
       }
       
@@ -135,12 +135,7 @@ MFVBforMixtureOutcomes <- function(y,N,M,H,X,p,
           sigsq.q.lambda.Arg <- sigsq.q.lambda.Arg + sum(mu.q.a[indAvail[[j]],j,h]*mu.q.etasq[indAvail[[j]]]*mu.q.recip.psisq[j,h],na.rm = TRUE)
           mu.q.lambda.Arg <- mu.q.lambda.Arg + sum(mu.q.a[indAvail[[j]],j,h]*mu.q.eta[indAvail[[j]]]*mu.q.recip.psisq[j,h]*(y[indAvail[[j]],j]- mu.q.mu[j,h]),na.rm = TRUE)
         }
-        # for(i in indAvail[[j]]){
-        #   for(h in 1:H[j]){
-        #     sigsq.q.lambda.Arg <- sigsq.q.lambda.Arg + mu.q.a[i,j,h]*mu.q.etasq[i]*mu.q.recip.psisq[j,h]
-        #     mu.q.lambda.Arg <- mu.q.lambda.Arg + mu.q.a[i,j,h]*mu.q.eta[i]*mu.q.recip.psisq[j,h]*(y[i,j]- mu.q.mu[j,h])
-        #   }
-        # }
+
         # Updates for lambda:
         sigsq.q.lambda[j] <- 1/sigsq.q.lambda.Arg
         mu.q.lambda[j] <- max(0,sigsq.q.lambda[j]*mu.q.lambda.Arg)
@@ -152,9 +147,6 @@ MFVBforMixtureOutcomes <- function(y,N,M,H,X,p,
         sigsq.q.mu[j,h] = 1/( sum(mu.q.a[indAvail[[j]],j,h])*mu.q.recip.psisq[j,h] + 1/sigsq.mu)
         muMuArg = mu.mu[j,h]/sigsq.mu + sum(mu.q.a[indAvail[[j]],j,h]*mu.q.recip.psisq[j,h]*(y[indAvail[[j]],j]- mu.q.lambda[j]*mu.q.eta[indAvail[[j]]]),na.rm = TRUE)
         
-        # for(i in indAvail[[j]]){
-        #   muMuArg = muMuArg + mu.q.a[i,j,h]*mu.q.recip.psisq[j,h]*(y[i,j]- mu.q.lambda[j]*mu.q.eta[i])
-        # }
         
         # update mu
         mu.q.mu[j,h] = sigsq.q.mu[j,h]*muMuArg
@@ -167,23 +159,13 @@ MFVBforMixtureOutcomes <- function(y,N,M,H,X,p,
                                                                              - 2*y[indAvail[[j]],j]*mu.q.mu[j,h] 
                                                                              - 2*y[indAvail[[j]],j]*mu.q.lambda[j]*mu.q.eta[indAvail[[j]]]
                                                                              + 2*mu.q.mu[j,h]*mu.q.lambda[j]*mu.q.eta[indAvail[[j]]]),na.rm =TRUE  )
-        # for(i in indAvail[[j]]){
-        #   beta.q.psisq[j,h] =(beta.q.psisq[j,h]
-        #                       + 0.5*mu.q.a[i,j,h]*(ysq[i,j] + mu.q.musq[j,h] 
-        #                                            + mu.q.lambdasq[j]*mu.q.etasq[i]
-        #                                            - 2*y[i,j]*mu.q.mu[j,h] - 2*y[i,j]*mu.q.lambda[j]*mu.q.eta[i]
-        #                                            + 2*mu.q.mu[j,h]*mu.q.lambda[j]*mu.q.eta[i])   )
-        # }
-        
+ 
         mu.q.log.psisq[j,h] <- log(beta.q.psisq[j,h]) - digamma(alpha.q.psisq[j,h])
         mu.q.recip.psisq[j,h] <- alpha.q.psisq[j,h]/beta.q.psisq[j,h]
       } # end loop H
       # now update w
       if(H[j]>1){
         alpha.q.w[j,1:H[j]] <- colSums(mu.q.a[indAvail[[j]],j,1:H[j]]) + alpha.w
-        # for(h in 1:H[j]){
-        #   alpha.q.w[j,h] <- sum(mu.q.a[indAvail[[j]],j,h]) + alpha.w
-        # }
         alpha.w.sum <- sum(alpha.q.w[j,1:H[j]])
         for(h in 1:H[j]){
           mu.q.log.w[j,h] <- digamma(alpha.q.w[j,h]) - digamma(alpha.w.sum)
@@ -196,16 +178,11 @@ MFVBforMixtureOutcomes <- function(y,N,M,H,X,p,
     mu.q.eta.Arg <- mu.q.recip.sigsq * (X %*% mu.q.beta)
     for(i in 1:N)
     {
-      # # FKCH: This vectorization over outAvail[[i]] should work because the elements of mu.q.a that correspond to mixture components which do not actually are initialized and always stay at zero
       sigsq.q.eta.inv <- mu.q.recip.sigsq + sum(mu.q.a[i,outAvail[[i]],]*mu.q.lambdasq[outAvail[[i]]]*mu.q.recip.psisq[outAvail[[i]],] ) 
       tmp_quant <- mu.q.a[i,outAvail[[i]],]*mu.q.lambda[outAvail[[i]]]*mu.q.recip.psisq[outAvail[[i]],]*(y[i,outAvail[[i]]]- mu.q.mu[outAvail[[i]],])
       mu.q.eta.Arg[i] <- mu.q.eta.Arg[i] + sum(tmp_quant[is.finite(tmp_quant)])
       rm(tmp_quant)
-      # sigsq.q.eta.inv <- mu.q.recip.sigsq
-      # for(j in outAvail[[i]]) {
-      #     sigsq.q.eta.inv <- sigsq.q.eta.inv + sum(mu.q.a[i,j,1:H[j]]*mu.q.lambdasq[j]*mu.q.recip.psisq[j,1:H[j]] )
-      #     mu.q.eta.Arg[i] <- mu.q.eta.Arg[i] + sum(mu.q.a[i,j,1:H[j]]*mu.q.lambda[j]*mu.q.recip.psisq[j,1:H[j]]*(y[i,j]- mu.q.mu[j,1:H[j]]) )
-      # }
+      
       
       sigsq.q.eta[i] <- 1/sigsq.q.eta.inv
       mu.q.eta[i] <- sigsq.q.eta[i]*mu.q.eta.Arg[i]
@@ -227,7 +204,7 @@ MFVBforMixtureOutcomes <- function(y,N,M,H,X,p,
     tmpMat <- 0.25 * solve(vecinvv2, (t(solve(vecinvv2,tcrossprod(v1))) - 2*diag(dmn)))
     solvevecinvv2_v1 <- solve(vecinvv2, v1)
     
-    #' FKCH: Faster evaluation of GVMP by constructing quantities that are independent of i outside of the function
+    # Faster evaluation of GVMP by constructing quantities that are independent of i outside of the function
     for(i in 1:N) 
       Goutput <- Goutput - GVMP_v2(tmpMat = tmpMat,
                                    solvevecinvv2_v1 = solvevecinvv2_v1,
@@ -262,7 +239,6 @@ MFVBforMixtureOutcomes <- function(y,N,M,H,X,p,
   MFVBendTime <- Sys.time()
   MFVBtime <- MFVBendTime - MFVBstartTime
   print(paste('Algorithm converged after',itNum,'iterations'))
-  #KD's note: result seems to be sensitive to H
   
   # check and swap order of component if needed
   for(j in 1:M){
@@ -292,21 +268,22 @@ MFVBforMixtureOutcomes <- function(y,N,M,H,X,p,
     #vectorise
     muEst <- na.omit(c(t(mu.q.mu)))
     psi2Est <- na.omit(c(t(beta.q.psisq/(alpha.q.psisq-1) ) ) )
-    # muEst <- psi2Est <- rep(NA,sum(H))
-    # pos = 1
-    # for(j in 1:M){
-    #   tmpMu <- mu.q.mu[j,1:H[j]]
-    #   muEst[pos:(pos +H[j]-1)] <- tmpMu
-    #   # ordermu <- order(tmpMu)
-    #   # muEst[pos:(pos +H[j]-1)] <- tmpMu[ordermu]
-    #   tmpPsi2 <- beta.q.psisq[j,1:H[j]]/(alpha.q.psisq[j,1:H[j]]-1)
-    #   psi2Est[pos:(pos +H[j]-1)]  <- tmpPsi2
-    #   # psi2Est[pos:(pos +H[j]-1)]  <- tmpPsi2[ordermu]
-    #   pos = pos+H[j]
-    # }
     
     # order is lambda, beta, mu, psi, sigma
     meanVec <- c(lambdaEst,betaEst,muEst,psi2Est,sigma2Est)
+    
+    tmp_llh <- array(NA,N)
+    psiEst<- sqrt(beta.q.psisq/(alpha.q.psisq-1))
+    wTemp<- matrix(NA,nrow = M, ncol = max(H))#array(NA,dim = c(M,max(H)))
+    for(j in 1:M){
+      if(H[j]>1){
+        alpha.w.sum <- sum(alpha.q.w[j,1:H[j]])
+        wTemp[j,1:H[j]] <- alpha.q.w[j,1:H[j]]/alpha.w.sum
+      }else{
+        wTemp[j,1] <- 1
+      }
+    }
+    
     return(meanVec)
   }else{
     MFVBoutput <- list()
@@ -333,6 +310,8 @@ MFVBforMixtureOutcomes <- function(y,N,M,H,X,p,
     return(MFVBoutput)
   }
 }
+
+
 
 #------------------------------------------#
 
@@ -412,7 +391,6 @@ MFVBforMixtureLatent <- function(y,N,M,K,X,p,mu.lambda=0,sigsq.lambda=1,alpha.ps
   mu.q.etasq <- rowSums(mu.q.a * (mu.q.etagivena^2 + sigsq.q.etagivena))
   sigsq.q.eta <- rep(NA,N)
   
-  #array(0,dim = c(p,K))
   
   # Set MFVB fixed parameters
   
@@ -514,7 +492,6 @@ MFVBforMixtureLatent <- function(y,N,M,K,X,p,mu.lambda=0,sigsq.lambda=1,alpha.ps
     
     # Check for convergence:
     parVecHat <- c(mu.q.lambda,mu.q.eta,vec(mu.q.recip.psisq),vec(mu.q.beta))
-    #parVecHat <- c(mu.q.lambda,mu.q.eta,vec(mu.q.recip.psisq),mu.q.beta,vec(Sigma.q.beta))
     
     if (itNum>1)
     {
@@ -578,5 +555,299 @@ MFVBforMixtureLatent <- function(y,N,M,K,X,p,mu.lambda=0,sigsq.lambda=1,alpha.ps
     MFVBoutput$"runTime" <- difftime(MFVBendTime, MFVBstartTime, units="secs")
     return(MFVBoutput)
   }
-  
 }
+
+#------------------------------------#
+# functions for CI and likelihood
+constructCI <- function(MFVB_object,M,p, H = NULL, K = NULL,modelOption = 1,parOrd= 2){
+  # default is model 1
+  nLambda = M
+  if(modelOption==1){
+    
+    mfvb_CI <- array(NA,dim = c(nLambda+p+sum(H)+sum(H)+1,3))
+    wEst_temp <- array(0, dim = c(M,max(H)))
+    if(sum(H==1)>0){
+      wEst_temp[which(H==1),1] <- 1
+    }
+    
+    # check and swap order of component if needed
+    for(j in 1:M){
+      if(H[j]>1){
+        ordermu <- order(MFVB_object$mu.q.mu.MFVB[j,])
+        MFVB_object$mu.q.mu.MFVB[j,] <- MFVB_object$mu.q.mu.MFVB[j,ordermu]
+        MFVB_object$alpha.q.psisq.MFVB[j,] <- MFVB_object$alpha.q.psisq.MFVB[j,ordermu]
+        MFVB_object$beta.q.psisq.MFVB[j,] <- MFVB_object$beta.q.psisq.MFVB[j,ordermu]
+        wEst_temp[j,] <-  MFVB_object$alpha.q.w.MFVB[j,ordermu]/sum(MFVB_object$alpha.q.w.MFVB[j,])
+        
+      }
+    }
+    
+    muEst <- as.vector(t(MFVB_object$mu.q.mu.MFVB))
+    muEst <- muEst[!is.na(muEst)]
+    muSig <- as.vector(t(sqrt(MFVB_object$sigsq.q.mu.MFVB)))
+    muSig <- muSig[!is.na(muSig)]
+    
+    psi2Alpha <- as.vector(t(MFVB_object$alpha.q.psisq.MFVB))
+    psi2Alpha <- psi2Alpha[!is.na(psi2Alpha)]
+    psi2Beta <- as.vector(t(MFVB_object$beta.q.psisq.MFVB))
+    psi2Beta <- psi2Beta[!is.na(psi2Beta)]
+    psi2Est<- psi2Beta/(psi2Alpha-1)
+    sig2Est <- MFVB_object$beta.q.sigsq.MFVB/(MFVB_object$alpha.q.sigsq.MFVB-1)
+    mfvb_CI[,2] = c(MFVB_object$mu.q.lambda.MFVB,MFVB_object$mu.q.beta.MFVB,muEst,psi2Est,sig2Est)
+    mfvb_CI[1:nLambda,1] = MFVB_object$mu.q.lambda.MFVB-qnorm(0.975)*sqrt(MFVB_object$sigsq.q.lambda.MFVB)
+    mfvb_CI[1:nLambda,3] = MFVB_object$mu.q.lambda.MFVB+qnorm(0.975)*sqrt(MFVB_object$sigsq.q.lambda.MFVB)
+    mfvb_CI[(nLambda+1):(nLambda+p),1] = MFVB_object$mu.q.beta.MFVB-qnorm(0.975)*sqrt(diag(MFVB_object$Sigma.q.beta.MFVB))
+    mfvb_CI[(nLambda+1):(nLambda+p),3] = MFVB_object$mu.q.beta.MFVB+qnorm(0.975)*sqrt(diag(MFVB_object$Sigma.q.beta.MFVB))
+    mfvb_CI[(nLambda+p+1):(nLambda+p+ sum(H)),1] = muEst-qnorm(0.975)*muSig
+    mfvb_CI[(nLambda+p+1):(nLambda+p+ sum(H)),3] = muEst+qnorm(0.975)*muSig
+    for(j in 1:sum(H)){
+      mfvb_CI[(nLambda+p+ sum(H)+j),c(1,3)] <- qinvgamma(c(0.025,0.975),shape = psi2Alpha[j],rate = psi2Beta[j])
+    }
+    mfvb_CI[(nLambda+p+ sum(H)+ sum(H)+1),c(1,3)] <- qinvgamma(c(0.025,0.975),shape = MFVB_object$alpha.q.sigsq.MFVB,rate = MFVB_object$beta.q.sigsq.MFVB)
+  }else{
+    mfvb_CI <- array(NA,dim = c((K*p+K+M*3),3))
+    nuEst <- MFVB_object$mu.q.nu.MFVB
+    nuSig <- sqrt(MFVB_object$sigsq.q.nu.MFVB)
+    psi2Est<- MFVB_object$beta.q.psisq.MFVB/(MFVB_object$alpha.q.psisq.MFVB-1)
+    sig2Est <- MFVB_object$beta.q.sigsq.MFVB/(MFVB_object$alpha.q.sigsq.MFVB-1)
+    
+    # parOrd is which parameter is used to order the columns of mu.q.beta
+    o2 <- order(MFVB_object$mu.q.beta.MFVB[parOrd,])
+    betaEstMat <- MFVB_object$mu.q.beta.MFVB[,o2]
+    
+    mfvb_CI[,2] = c(MFVB_object$mu.q.lambda.MFVB,c(betaEstMat),nuEst,psi2Est,sig2Est[o2])
+    mfvb_CI[1:nLambda,1] = MFVB_object$mu.q.lambda.MFVB-qnorm(0.975)*sqrt(MFVB_object$sigsq.q.lambda.MFVB)
+    mfvb_CI[1:nLambda,3] = MFVB_object$mu.q.lambda.MFVB+qnorm(0.975)*sqrt(MFVB_object$sigsq.q.lambda.MFVB)
+    
+    # fill by component
+    for(k in 1:K){
+      mfvb_CI[(nLambda+1+(k-1)*p):(nLambda+p+(k-1)*p),1] = betaEstMat[,k]-qnorm(0.975)*sqrt(diag(MFVB_object$Sigma.q.beta.MFVB[[o2[k]]]))
+      mfvb_CI[(nLambda+1+(k-1)*p):(nLambda+p+(k-1)*p),3] = betaEstMat[,k]+qnorm(0.975)*sqrt(diag(MFVB_object$Sigma.q.beta.MFVB[[o2[k]]]))
+    }
+    
+    mfvb_CI[(nLambda+K*p+1):(nLambda+K*p+ M),1] = nuEst-qnorm(0.975)*nuSig
+    mfvb_CI[(nLambda+K*p+1):(nLambda+K*p+ M),3] = nuEst+qnorm(0.975)*nuSig
+    for(j in 1:M){
+      mfvb_CI[(nLambda+K*p+ M+j),c(1,3)] <- qinvgamma(c(0.025,0.975),shape = MFVB_object$alpha.q.psisq.MFVB[j],rate = MFVB_object$beta.q.psisq.MFVB[j])
+    }
+    for(k in 1:K){
+      mfvb_CI[(nLambda+K*p+ M+ M +k),c(1,3)] <- qinvgamma(c(0.025,0.975),shape = MFVB_object$alpha.q.sigsq.MFVB[o2[k]],rate = MFVB_object$beta.q.sigsq.MFVB[o2[k]])
+    }
+    wEst_temp <- MFVB_object$alpha.q.w.MFVB[o2]/sum(MFVB_object$alpha.q.w.MFVB)
+  }
+  return(list(CI = mfvb_CI, wEst = wEst_temp))
+}
+
+loglike.Model1 <- function(y,mu,lambda,eta,psi,H,w,indAvail){
+  # this function take value of nu, lambda, eta, psi and y and compute the loglikelihood for a set of parameters
+  # if(is.vector(y)){
+  #   N =1; M = length(y)
+  # }else{
+  #   N = dim(y)[1]
+  #   M = dim(y)[2]
+  # }
+  N = dim(y)[1]
+  M = dim(y)[2]
+  
+  loglike = 0
+  for(j in 1:M){
+    if(H[j]==1){
+      loglike = loglike + sum(dnorm(y[indAvail[[j]],j], mu[j,1] + lambda[j]*eta[indAvail[[j]]], psi[j,1], log = TRUE ))
+    }else{
+      wTemp <- w[j,1:H[j]]
+      for(i in indAvail[[j]]){
+        tmp = log(wTemp) + dnorm(y[i,j], mu[j,1:H[j]] + lambda[j]*eta[i],psi[j,1:H[j]], log = TRUE)
+        loglike = loglike + logSumExp(tmp)
+      }
+    }
+  }
+  return(loglike)
+}
+
+loglike.Model2 <- function(y,nu,lambda,eta,psi,indAvail){
+  # this function take value of nu, lambda, eta, psi and y and compute the loglikelihood for a set of parameters
+  N = dim(y)[1]
+  M = dim(y)[2]
+  loglike = 0
+  for(j in 1:M){
+    loglike = loglike + sum(dnorm(y[indAvail[[j]],j], nu[j] + lambda[j]*eta[indAvail[[j]]], psi[j], log = TRUE ))
+  }
+  return(loglike)
+}
+
+
+#------------------------------------_#
+# function to do bootstrap and obtain VDIC, VWAIC
+getBootLLH_model1 <- function(MFVBObj,y,X,H,muMat,wMat,outAvailList,nBootstrap){
+  N = nrow(y)
+  M = ncol(y)
+  outList <- foreach(
+    b = 1:nBootstrap, .combine = 'rbind',.packages=c("ks","invgamma","MASS","dirmult",'matrixStats'),
+    .multicombine = TRUE, .maxcombine = nBootstrap) %dopar% {
+      set.seed(b+ 10000)
+      newidx <- sample(N,N,replace=T)
+      yboot <- y[newidx,]
+      Xboot <- X[newidx,]
+      
+      ifObservedMatBoot = array(1,dim = c(N,M))
+      for(i in 1:N){
+        for(j in 1:M){
+          if(yboot[i,j]==-999){
+            ifObservedMatBoot[i,j] = 0
+          }
+        }
+      }
+      indAvailBoot <- vector('list',M)
+      for(j in 1:M){
+        indAvailBoot[[j]] <- which(ifObservedMatBoot[,j]==1,)
+      }
+      
+      outAvailBoot <- vector('list',N)
+      for(i in 1:N){
+        outAvailBoot[[i]] <- which(ifObservedMatBoot[i,]==1)
+      }
+      
+      MFVBTemp <- MFVBforMixtureOutcomes(yboot,N,M,H,Xboot,p= 2,mu.lambda=mu.lambda,sigsq.lambda=sigsq.lambda,
+                                         alpha.psisq = alpha.psisq, beta.psisq = beta.psisq, 
+                                         alpha.sigsq = alpha.sigsq, beta.sigsq = beta.sigsq, 
+                                         mu.beta = rep(0,2), Sigma.beta = diag(p)*10^2, 
+                                         alpha.w = alpha.w,mu.mu = muMat, sigsq.mu = sigsq.mu, 
+                                         indAvailBoot, outAvailBoot, wMat, tolVal=0.0001,maxIter=2000,
+                                         convChk=FALSE,getParOnly = FALSE)
+      
+      lambdaEst <- MFVBTemp$mu.q.lambda.MFVB
+      betaEst <- MFVBTemp$mu.q.beta.MFVB
+      sigma2Est <- (MFVBTemp$alpha.q.sigsq.MFVB/MFVBTemp$mu.q.recip.sigsq.MFVB)/(MFVBTemp$alpha.q.sigsq.MFVB-1)
+      
+      #vectorise
+      muEst <- na.omit(c(t(MFVBTemp$mu.q.mu.MFVB)))
+      psi2Est <- na.omit(c(t(MFVBTemp$beta.q.psisq.MFVB/(MFVBTemp$alpha.q.psisq.MFVB-1)  ) ) )
+      
+      # order is lambda, beta, mu, psi, sigma
+      meanVec <- c(lambdaEst,betaEst,muEst,psi2Est,sigma2Est)
+      
+      
+      tmp_llh <- array(NA,N)
+      psiEst<- sqrt(MFVBTemp$beta.q.psisq.MFVB/(MFVBTemp$alpha.q.psisq.MFVB-1))
+      wTemp<- array(NA,dim = c(M,max(H)))
+      for(j in 1:M){
+        if(H[j]>1){
+          alpha.w.sum <- sum(MFVBTemp$alpha.q.w.MFVB[j,1:H[j]])
+          wTemp[j,1:H[j]] <- MFVBTemp$alpha.q.w.MFVB[j,1:H[j]]/alpha.w.sum
+        }else{
+          wTemp[j,1] <- 1
+        }
+      }
+      # betaEst <- MFVBTemp$mu.q.beta.MFVB
+      # sigma2Est <- (MFVBTemp$beta.q.sigsq.MFVB)/(MFVBTemp$alpha.q.sigsq.MFVB-1)
+      
+      
+      for(i in 1:N){
+        # generating eta from its approximated posterior
+        refid <- which(newidx==i)
+        
+        if(length(refid)==0){
+          etaTemp <- rnorm(1,mean = MFVBObj$mu.q.eta.MFVB[i],
+                           sd = sqrt(MFVBObj$sigsq.q.eta.MFVB[i]) )
+        }else{
+          etaTemp <- mean(MFVBTemp$mu.q.eta.MFVB[refid])
+        }
+        # consider updating to using
+        # PsiEst[outAvail[[i]], , drop = FALSE] - so it works well when length(outAvail[[i]])=1
+        
+        tmp_llh[i] <- loglike.Model1(matrix(y[i,outAvail[[i]]],nrow = 1),
+                                     as.matrix(MFVBTemp$mu.q.mu.MFVB[outAvail[[i]],]),
+                                     MFVBTemp$mu.q.lambda.MFVB[outAvail[[i]]],
+                                     etaTemp,
+                                     as.matrix(psiEst[outAvail[[i]],]),
+                                     H[outAvail[[i]]],as.matrix(wTemp[outAvail[[i]],]),
+                                     rep(1,length(outAvail[[i]])))
+      }
+      c(meanVec,tmp_llh)
+    }
+  return(outList)
+}
+
+
+VAIC_model2_Boot <- function(modelObj,y,K,llh_Boot, getWAIC = TRUE){
+  N = dim(y)[1]
+  M = dim(y)[2]
+  R = dim(llh_Boot)[1]
+  
+  if(getWAIC){
+    # logllh_var_M2 <- apply(tmp_llh,2,var)
+    # pwaic_M2 <- sum(logllh_var_M2)
+    # lppd_M2  <- -N*log(R) + sum(apply(tmp_llh,2,logSumExp))
+    # waic_M2 <- -2*(lppd_M2-pwaic_M2) 
+    lppd_M2  <- -N*log(R) + sum(apply(llh_Boot,2,logSumExp))
+    waic_M2 <- 2*(lppd_M2 - 2*sum(apply(llh_Boot,2,mean)))#-2*(lppd_M2-pwaic_M2) 
+  }
+  
+  
+  #------------_#
+  # compute p(y|\theta*)
+  lambdaTemp <- modelObj$mu.q.lambda.MFVB
+  nuTemp <- modelObj$mu.q.nu.MFVB
+  psiTemp <- sqrt(modelObj$beta.q.psisq.MFVB/(modelObj$alpha.q.psisq.MFVB-1))
+  
+  wTemp <- modelObj$alpha.q.w.MFVB/sum(modelObj$alpha.q.w.MFVB)
+  # betaTemp <- array(NA,dim = c(p,K))
+  # sigmaVec <- rep(NA,K)
+  
+  etaTemp = modelObj$mu.q.eta.MFVB
+  loglike_est_M2 <-loglike.Model2(y,nuTemp,lambdaTemp,etaTemp,psiTemp,indAvail)
+  
+  vaic <- 2*(loglike_est_M2-2*mean(rowSums(llh_Boot)))
+  
+  if(getWAIC){
+    out <- list("WAIC" = waic_M2, "VAIC" = vaic)
+  }else{
+    out <- list("VAIC" = vaic)
+  }
+  return(out)
+}
+
+VAIC_model1_Boot <- function(modelObj,y,H, llh_Boot ,getWAIC = TRUE){
+  N = dim(y)[1]
+  M = dim(y)[2]
+  
+  R = dim(llh_Boot)[1]
+  if(getWAIC){
+    # logllh_var_M1 <- apply(tmp_llh,2,var)
+    # pwaic_M1 <- sum(logllh_var_M1)
+    # lppd_M1  <- -N*log(R) + sum(apply(tmp_llh,2,logSumExp))
+    # waic_M1 <- -2*(lppd_M1-pwaic_M1) 
+    lppd_M1  <- -N*log(R) + sum(apply(llh_Boot,2,logSumExp))
+    waic_M1 <- 2*(lppd_M1 - 2*sum(apply(llh_Boot,2,mean)))#-2*(lppd_M1-pwaic_M1) 
+  }
+  
+  #----------------------_#
+  # compute p(y||theta*)
+  
+  lambdaTemp <-  modelObj$mu.q.lambda.MFVB
+  psiTemp  = array(NA,dim = c(M,max(H)))
+  wTemp<- array(NA,dim = c(M,max(H)))
+  muTemp <- modelObj$mu.q.mu.MFVB
+  for(j in 1:M){
+    for(h in 1:H[j]){
+      psiTemp[j,h] =  sqrt(modelObj$beta.q.psisq.MFVB[j,h]/(modelObj$alpha.q.psisq.MFVB[j,h]-1))
+    }
+    if(H[j]>1){
+      alpha.w.sum <- sum(modelObj$alpha.q.w.MFVB[j,1:H[j]])
+      wTemp[j,1:H[j]] <- modelObj$alpha.q.w.MFVB[j,1:H[j]]/alpha.w.sum
+    }
+  } # end j loop
+  
+  etaTemp = modelObj$mu.q.eta.MFVB
+  loglike_est_M1 <- loglike.Model1(y,muTemp,lambdaTemp,etaTemp,psiTemp,H,wTemp,indAvail)
+  
+  vaic <- 2*(loglike_est_M1-2*mean(rowSums(llh_Boot)))
+  
+  if(getWAIC){
+    out <- list("WAIC" = waic_M1, "VAIC" = vaic)
+  }else{
+    out <- list("VAIC" = vaic)
+  }
+  return(out)
+}
+
