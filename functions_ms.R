@@ -639,13 +639,9 @@ constructCI <- function(MFVB_object,M,p, H = NULL, K = NULL,modelOption = 1,parO
 }
 
 loglike.Model1 <- function(y,mu,lambda,eta,psi,H,w,indAvail){
-  # this function take value of nu, lambda, eta, psi and y and compute the loglikelihood for a set of parameters
-  # if(is.vector(y)){
-  #   N =1; M = length(y)
-  # }else{
-  #   N = dim(y)[1]
-  #   M = dim(y)[2]
-  # }
+  # this function take value of nu, lambda, eta, psi and y and compute the 
+  # log likelihood for a set of parameters
+  
   N = dim(y)[1]
   M = dim(y)[2]
   
@@ -738,9 +734,7 @@ getBootLLH_model1 <- function(MFVBObj,y,X,H,muMat,wMat,outAvailList,nBootstrap){
           wTemp[j,1] <- 1
         }
       }
-      # betaEst <- MFVBTemp$mu.q.beta.MFVB
-      # sigma2Est <- (MFVBTemp$beta.q.sigsq.MFVB)/(MFVBTemp$alpha.q.sigsq.MFVB-1)
-      
+
       
       for(i in 1:N){
         # generating eta from its approximated posterior
@@ -753,8 +747,7 @@ getBootLLH_model1 <- function(MFVBObj,y,X,H,muMat,wMat,outAvailList,nBootstrap){
           etaTemp <- mean(MFVBTemp$mu.q.eta.MFVB[refid])
         }
         # consider updating to using
-        # PsiEst[outAvail[[i]], , drop = FALSE] - so it works well when length(outAvail[[i]])=1
-        
+       
         tmp_llh[i] <- loglike.Model1(matrix(y[i,outAvail[[i]]],nrow = 1),
                                      as.matrix(MFVBTemp$mu.q.mu.MFVB[outAvail[[i]],]),
                                      MFVBTemp$mu.q.lambda.MFVB[outAvail[[i]]],
@@ -775,10 +768,6 @@ VAIC_model2_Boot <- function(modelObj,y,K,llh_Boot, getWAIC = TRUE){
   R = dim(llh_Boot)[1]
   
   if(getWAIC){
-    # logllh_var_M2 <- apply(tmp_llh,2,var)
-    # pwaic_M2 <- sum(logllh_var_M2)
-    # lppd_M2  <- -N*log(R) + sum(apply(tmp_llh,2,logSumExp))
-    # waic_M2 <- -2*(lppd_M2-pwaic_M2) 
     lppd_M2  <- -N*log(R) + sum(apply(llh_Boot,2,logSumExp))
     waic_M2 <- 2*(lppd_M2 - 2*sum(apply(llh_Boot,2,mean)))#-2*(lppd_M2-pwaic_M2) 
   }
@@ -791,9 +780,7 @@ VAIC_model2_Boot <- function(modelObj,y,K,llh_Boot, getWAIC = TRUE){
   psiTemp <- sqrt(modelObj$beta.q.psisq.MFVB/(modelObj$alpha.q.psisq.MFVB-1))
   
   wTemp <- modelObj$alpha.q.w.MFVB/sum(modelObj$alpha.q.w.MFVB)
-  # betaTemp <- array(NA,dim = c(p,K))
-  # sigmaVec <- rep(NA,K)
-  
+ 
   etaTemp = modelObj$mu.q.eta.MFVB
   loglike_est_M2 <-loglike.Model2(y,nuTemp,lambdaTemp,etaTemp,psiTemp,indAvail)
   
@@ -813,10 +800,7 @@ VAIC_model1_Boot <- function(modelObj,y,H, llh_Boot ,getWAIC = TRUE){
   
   R = dim(llh_Boot)[1]
   if(getWAIC){
-    # logllh_var_M1 <- apply(tmp_llh,2,var)
-    # pwaic_M1 <- sum(logllh_var_M1)
-    # lppd_M1  <- -N*log(R) + sum(apply(tmp_llh,2,logSumExp))
-    # waic_M1 <- -2*(lppd_M1-pwaic_M1) 
+ 
     lppd_M1  <- -N*log(R) + sum(apply(llh_Boot,2,logSumExp))
     waic_M1 <- 2*(lppd_M1 - 2*sum(apply(llh_Boot,2,mean)))#-2*(lppd_M1-pwaic_M1) 
   }
