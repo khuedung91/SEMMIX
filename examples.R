@@ -385,3 +385,98 @@ mcmc_CI[nPar,2] <- mean(sig2MCMC)
 mcmc_CI[nPar,c(1,3)] <- quantile(sig2MCMC,prob = c(0.025,0.975))
 
 mcmc_CI = t(mcmc_CI)
+
+library(sessioninfo)
+sessioninfo::session_info()
+
+# ─ Session info ───────────────────────────────────────────────────────────────────────────────────
+# setting  value
+# version  R version 4.5.1 (2025-06-13)
+# os       macOS Tahoe 26.7.3
+# system   aarch64, darwin20
+# ui       RStudio
+# language (EN)
+# collate  en_US.UTF-8
+# ctype    en_US.UTF-8
+# tz       Australia/Perth
+# date     2026-12-04
+# rstudio  2024.12.0+467 Kousa Dogwood (desktop)
+# pandoc   NA
+# quarto   1.5.57 @ /Applications/RStudio.app/Contents/Resources/app/quarto/bin/quarto
+# 
+# ─ Packages ───────────────────────────────────────────────────────────────────────────────────────
+# package      * version  date (UTC) lib source
+# callr          3.7.6    2024-03-25 [2] CRAN (R 4.5.0)
+# cli            3.6.5    2025-04-23 [2] CRAN (R 4.5.0)
+# coda         * 0.19-4.1 2024-01-31 [2] CRAN (R 4.5.0)
+# codetools      0.2-20   2024-03-31 [2] CRAN (R 4.5.1)
+# colorspace     2.1-2    2025-09-22 [2] CRAN (R 4.5.0)
+# cubature     * 2.1.4    2025-06-02 [2] CRAN (R 4.5.0)
+# data.table     1.17.8   2025-07-10 [2] CRAN (R 4.5.0)
+# digest         0.6.37   2024-08-19 [2] CRAN (R 4.5.0)
+# dirmult      * 0.1.3-5  2022-03-21 [2] CRAN (R 4.5.0)
+# doParallel   * 1.0.17   2022-02-07 [2] CRAN (R 4.5.0)
+# dplyr          1.2.1    2026-04-03 [1] CRAN (R 4.5.2)
+# farver         2.1.2    2024-05-13 [2] CRAN (R 4.5.0)
+# fastmap        1.2.0    2024-05-15 [2] CRAN (R 4.5.0)
+# foreach      * 1.5.2    2022-02-02 [2] CRAN (R 4.5.0)
+# generics       0.1.4    2025-05-09 [2] CRAN (R 4.5.0)
+# ggplot2        4.0.0    2025-09-11 [2] CRAN (R 4.5.0)
+# glue           1.8.0    2024-09-30 [2] CRAN (R 4.5.0)
+# gridExtra      2.3      2017-09-09 [2] CRAN (R 4.5.0)
+# gtable         0.3.6    2024-10-25 [2] CRAN (R 4.5.0)
+# htmltools      0.5.8.1  2024-04-04 [2] CRAN (R 4.5.0)
+# htmlwidgets    1.6.4    2023-12-06 [2] CRAN (R 4.5.0)
+# httr           1.4.7    2023-08-15 [2] CRAN (R 4.5.0)
+# inline         0.3.21   2025-01-09 [2] CRAN (R 4.5.0)
+# invgamma     * 1.2      2025-07-02 [2] CRAN (R 4.5.0)
+# iterators    * 1.0.14   2022-02-05 [2] CRAN (R 4.5.0)
+# jsonlite       2.0.0    2025-03-27 [2] CRAN (R 4.5.0)
+# kernlab        0.9-33   2024-08-13 [2] CRAN (R 4.5.0)
+# KernSmooth     2.23-26  2025-01-01 [2] CRAN (R 4.5.1)
+# ks           * 1.15.1   2025-05-04 [2] CRAN (R 4.5.0)
+# lattice        0.22-7   2025-04-02 [2] CRAN (R 4.5.1)
+# lazyeval       0.2.2    2019-03-15 [2] CRAN (R 4.5.0)
+# lifecycle      1.0.5    2026-01-08 [1] CRAN (R 4.5.2)
+# loo            2.8.0    2024-07-03 [2] CRAN (R 4.5.0)
+# magrittr       2.0.4    2025-09-12 [2] CRAN (R 4.5.0)
+# MASS         * 7.3-65   2025-02-28 [2] CRAN (R 4.5.1)
+# Matrix         1.7-3    2025-03-11 [2] CRAN (R 4.5.1)
+# matrixStats  * 1.5.0    2025-01-07 [2] CRAN (R 4.5.0)
+# mclust       * 6.1.1    2024-04-29 [2] CRAN (R 4.5.0)
+# mixtools     * 2.0.0.1  2025-03-08 [2] CRAN (R 4.5.0)
+# mvtnorm        1.3-3    2025-01-10 [2] CRAN (R 4.5.0)
+# nlme           3.1-168  2025-03-31 [2] CRAN (R 4.5.1)
+# pillar         1.11.1   2025-09-17 [2] CRAN (R 4.5.0)
+# pkgbuild       1.4.8    2025-05-26 [2] CRAN (R 4.5.0)
+# pkgconfig      2.0.3    2019-09-22 [2] CRAN (R 4.5.0)
+# plotly         4.11.0   2025-06-19 [2] CRAN (R 4.5.0)
+# pracma         2.4.4    2023-11-10 [2] CRAN (R 4.5.0)
+# processx       3.8.6    2025-02-21 [2] CRAN (R 4.5.0)
+# ps             1.9.1    2025-04-12 [2] CRAN (R 4.5.0)
+# purrr          1.1.0    2025-07-10 [2] CRAN (R 4.5.0)
+# QuickJSR       1.8.1    2025-09-20 [2] CRAN (R 4.5.0)
+# R6             2.6.1    2025-02-15 [2] CRAN (R 4.5.0)
+# ranger       * 0.17.0   2024-11-08 [2] CRAN (R 4.5.0)
+# RColorBrewer   1.1-3    2022-04-03 [2] CRAN (R 4.5.0)
+# Rcpp           1.1.2    2026-07-05 [2] CRAN (R 4.5.2)
+# RcppParallel   5.1.11-1 2025-08-27 [2] CRAN (R 4.5.0)
+# rlang          1.3.0    2026-07-05 [1] CRAN (R 4.5.2)
+# rstan        * 2.32.7   2025-03-10 [2] CRAN (R 4.5.0)
+# rstudioapi     0.17.1   2024-10-22 [2] CRAN (R 4.5.0)
+# S7             0.2.0    2024-11-07 [2] CRAN (R 4.5.0)
+# scales         1.4.0    2025-04-24 [2] CRAN (R 4.5.0)
+# segmented      2.1-4    2025-02-28 [2] CRAN (R 4.5.0)
+# sessioninfo  * 1.2.4    2026-06-04 [2] CRAN (R 4.5.2)
+# StanHeaders  * 2.32.10  2024-07-15 [2] CRAN (R 4.5.0)
+# survival       3.8-3    2024-12-17 [2] CRAN (R 4.5.1)
+# tibble         3.3.0    2025-06-08 [2] CRAN (R 4.5.0)
+# tidyr          1.3.2    2025-12-19 [1] CRAN (R 4.5.2)
+# tidyselect     1.2.1    2024-03-11 [2] CRAN (R 4.5.0)
+# vctrs          0.7.3    2026-04-11 [1] CRAN (R 4.5.2)
+# viridisLite    0.4.2    2023-05-02 [2] CRAN (R 4.5.0)
+# 
+# * ── Packages attached to the search path.
+# 
+# ──────────────────────────────────────────────────────────────────────────────────────────────────
+
